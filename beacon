@@ -1,0 +1,153 @@
+import React, { useState } from 'react';
+import { ShoppingBag, Heart, Instagram, Twitter, Mail } from 'lucide-react';
+
+export default function DarkShirtStore() {
+  const [hoveredProduct, setHoveredProduct] = useState(null);
+
+  const products = [
+    {
+      id: 1,
+      name: "Void Oversized Tee",
+      price: "$45",
+      image: "data:image/svg+xml,%3Csvg width='400' height='400' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='400' height='400' fill='%231a1a1a'/%3E%3Ctext x='50%25' y='50%25' font-size='20' fill='%23666' text-anchor='middle' dy='.3em'%3EVOID%3C/text%3E%3C/svg%3E",
+      desc: "Embrace the emptiness"
+    },
+    {
+      id: 2,
+      name: "Faded Dreams Hoodie",
+      price: "$65",
+      image: "data:image/svg+xml,%3Csvg width='400' height='400' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='400' height='400' fill='%232a2a2a'/%3E%3Ctext x='50%25' y='50%25' font-size='18' fill='%23777' text-anchor='middle' dy='.3em'%3EFADED%3C/text%3E%3C/svg%3E",
+      desc: "What could have been"
+    },
+    {
+      id: 3,
+      name: "Numb Long Sleeve",
+      price: "$50",
+      image: "data:image/svg+xml,%3Csvg width='400' height='400' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='400' height='400' fill='%23252525'/%3E%3Ctext x='50%25' y='50%25' font-size='20' fill='%23888' text-anchor='middle' dy='.3em'%3ENUMB%3C/text%3E%3C/svg%3E",
+      desc: "Feel nothing at all"
+    },
+    {
+      id: 4,
+      name: "Solitude Crewneck",
+      price: "$55",
+      image: "data:image/svg+xml,%3Csvg width='400' height='400' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='400' height='400' fill='%231f1f1f'/%3E%3Ctext x='50%25' y='50%25' font-size='16' fill='%23666' text-anchor='middle' dy='.3em'%3ESOLITUDE%3C/text%3E%3C/svg%3E",
+      desc: "Alone but together"
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-black text-gray-400 font-sans">
+      {/* Grainy overlay */}
+      <div className="fixed inset-0 opacity-30 pointer-events-none" 
+           style={{backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 400 400\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noiseFilter\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.9\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noiseFilter)\'/%3E%3C/svg%3E")'}} 
+      />
+
+      <div className="relative max-w-4xl mx-auto px-6 py-12">
+        {/* Header */}
+        <div className="text-center mb-16 space-y-6">
+          <div className="w-32 h-32 mx-auto rounded-full bg-gradient-to-br from-gray-900 to-black border border-gray-800 flex items-center justify-center overflow-hidden">
+            <div className="text-5xl opacity-40">💔</div>
+          </div>
+          
+          <div className="space-y-2">
+            <h1 className="text-4xl font-bold text-gray-200 tracking-tight">MELANCHOLY WEAR</h1>
+            <p className="text-gray-500 text-sm max-w-md mx-auto leading-relaxed">
+              Wear your feelings. Clothing for the beautifully broken. Each piece carries the weight of unspoken words.
+            </p>
+          </div>
+
+          {/* Social links */}
+          <div className="flex justify-center gap-4 pt-4">
+            <button className="p-3 rounded-full bg-gray-900 border border-gray-800 hover:bg-gray-800 transition-all">
+              <Instagram size={18} className="text-gray-400" />
+            </button>
+            <button className="p-3 rounded-full bg-gray-900 border border-gray-800 hover:bg-gray-800 transition-all">
+              <Twitter size={18} className="text-gray-400" />
+            </button>
+            <button className="p-3 rounded-full bg-gray-900 border border-gray-800 hover:bg-gray-800 transition-all">
+              <Mail size={18} className="text-gray-400" />
+            </button>
+          </div>
+        </div>
+
+        {/* Products Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+          {products.map((product) => (
+            <div
+              key={product.id}
+              onMouseEnter={() => setHoveredProduct(product.id)}
+              onMouseLeave={() => setHoveredProduct(null)}
+              className="group relative bg-gradient-to-br from-gray-950 to-black border border-gray-800 rounded-lg overflow-hidden transition-all duration-300 hover:border-gray-700 hover:shadow-2xl hover:shadow-gray-900/50"
+            >
+              {/* Product Image */}
+              <div className="aspect-square overflow-hidden bg-black">
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-80"
+                />
+              </div>
+
+              {/* Product Info */}
+              <div className="p-6 space-y-3">
+                <div className="flex justify-between items-start">
+                  <div className="space-y-1">
+                    <h3 className="text-lg font-semibold text-gray-200 group-hover:text-white transition-colors">
+                      {product.name}
+                    </h3>
+                    <p className="text-sm text-gray-600 italic">{product.desc}</p>
+                  </div>
+                  <span className="text-xl font-bold text-gray-300">{product.price}</span>
+                </div>
+
+                {/* Action buttons */}
+                <div className="flex gap-2 pt-2">
+                  <button className="flex-1 bg-gray-800 hover:bg-gray-700 text-gray-200 py-3 rounded-lg transition-all flex items-center justify-center gap-2 font-medium border border-gray-700 hover:border-gray-600">
+                    <ShoppingBag size={18} />
+                    <span>Add to Cart</span>
+                  </button>
+                  <button className="p-3 bg-gray-900 hover:bg-gray-800 border border-gray-800 hover:border-gray-700 rounded-lg transition-all">
+                    <Heart size={18} className="text-gray-400" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Hover glow effect */}
+              <div 
+                className={`absolute inset-0 bg-gradient-to-t from-gray-900/20 to-transparent pointer-events-none transition-opacity duration-300 ${
+                  hoveredProduct === product.id ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            </div>
+          ))}
+        </div>
+
+        {/* Newsletter Section */}
+        <div className="bg-gradient-to-br from-gray-950 to-black border border-gray-800 rounded-lg p-8 text-center space-y-4">
+          <h3 className="text-xl font-semibold text-gray-200">Stay in the darkness</h3>
+          <p className="text-gray-500 text-sm max-w-md mx-auto">
+            Join our mailing list for new drops and exclusive melancholic content
+          </p>
+          <div className="flex gap-2 max-w-md mx-auto pt-2">
+            <input
+              type="email"
+              placeholder="your@email.com"
+              className="flex-1 bg-black border border-gray-800 rounded-lg px-4 py-3 text-gray-300 placeholder-gray-700 focus:outline-none focus:border-gray-600 transition-colors"
+            />
+            <button className="bg-gray-800 hover:bg-gray-700 text-gray-200 px-6 py-3 rounded-lg transition-all font-medium border border-gray-700 hover:border-gray-600">
+              Subscribe
+            </button>
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="text-center mt-12 pt-8 border-t border-gray-900">
+          <p className="text-gray-600 text-sm">
+            © 2024 Melancholy Wear. All rights reserved. <br />
+            <span className="text-gray-700 text-xs italic">Designed for those who feel too much</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
